@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MenuSpy Florida Expansion — $0 Ad Spend Organic Automation Plan</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;--surface:#12121a;--card:#1a1a2e;--border:#2a2a3e;
+  --text:#e0e0e8;--dim:#8888a0;--accent:#6c5ce7;--accent2:#00cec9;
+  --green:#00b894;--orange:#fdcb6e;--red:#e17055;--blue:#74b9ff;
+  --pink:#fd79a8;--purple:#a29bfe;
+}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+.header{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);padding:2.5rem 2rem 1.5rem;border-bottom:1px solid var(--border)}
+.header h1{font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header .subtitle{color:var(--dim);font-size:.95rem;margin-top:.4rem}
+.hero-stats{display:flex;gap:1.5rem;margin-top:1.2rem;flex-wrap:wrap}
+.hero-stat{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:.8rem 1.2rem;min-width:140px}
+.hero-stat .label{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+.hero-stat .value{font-size:1.4rem;font-weight:700;color:var(--accent2)}
+.hero-stat .value.savings{color:var(--green)}
+.hero-stat .value.cost{color:var(--orange)}
+
+.tabs{display:flex;gap:0;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab{padding:.9rem 1.4rem;cursor:pointer;font-size:.85rem;font-weight:500;color:var(--dim);border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.02)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);background:rgba(108,92,231,.06)}
+
+.content{max-width:1200px;margin:0 auto;padding:1.5rem}
+.panel{display:none}
+.panel.active{display:block}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;margin-bottom:1.2rem}
+.card h3{font-size:1.05rem;font-weight:600;margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
+.card h3 .icon{font-size:1.2rem}
+
+.channel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:1.2rem}
+.channel-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.channel-header{padding:1rem 1.2rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.channel-header h3{font-size:.95rem;margin:0}
+.channel-badge{font-size:.65rem;padding:.2rem .6rem;border-radius:20px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.badge-auto{background:rgba(0,206,201,.12);color:var(--accent2)}
+.badge-hybrid{background:rgba(253,203,110,.12);color:var(--orange)}
+.channel-body{padding:1.2rem}
+.channel-body p{font-size:.85rem;color:var(--dim);margin-bottom:.8rem}
+
+.metric-row{display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.82rem}
+.metric-row:last-child{border-bottom:none}
+.metric-label{color:var(--dim)}
+.metric-val{font-weight:600}
+
+.auto-tag{display:inline-block;font-size:.65rem;padding:.15rem .45rem;border-radius:4px;margin-right:.3rem;margin-bottom:.3rem}
+.auto-tag.mcp{background:rgba(108,92,231,.15);color:var(--purple)}
+.auto-tag.browser{background:rgba(0,206,201,.15);color:var(--accent2)}
+.auto-tag.manual{background:rgba(225,112,85,.15);color:var(--red)}
+.auto-tag.scheduled{background:rgba(116,185,255,.15);color:var(--blue)}
+
+.section-list{list-style:none;padding:0}
+.section-list li{padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.85rem;display:flex;gap:.6rem}
+.section-list li:last-child{border-bottom:none}
+.bullet{color:var(--accent);font-weight:700;flex-shrink:0}
+
+/* Schedule Table */
+.sched-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.sched-table th{text-align:left;padding:.6rem .8rem;background:rgba(255,255,255,.03);border-bottom:1px solid var(--border);color:var(--dim);font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+.sched-table td{padding:.6rem .8rem;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:top}
+.sched-table tr:hover{background:rgba(108,92,231,.04)}
+.freq-badge{font-size:.65rem;padding:.15rem .4rem;border-radius:4px;font-weight:600}
+.freq-daily{background:rgba(0,184,148,.12);color:var(--green)}
+.freq-weekly{background:rgba(116,185,255,.12);color:var(--blue)}
+.freq-mwf{background:rgba(162,155,254,.12);color:var(--purple)}
+.freq-trigger{background:rgba(253,121,168,.12);color:var(--pink)}
+
+/* Cost Section */
+.cost-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.cost-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem}
+.cost-card h4{font-size:.85rem;font-weight:600;margin-bottom:.8rem;display:flex;justify-content:space-between}
+.cost-card h4 span{color:var(--orange);font-size:1rem}
+.cost-item{display:flex;justify-content:space-between;font-size:.8rem;padding:.35rem 0;border-bottom:1px solid rgba(255,255,255,.03)}
+.cost-item:last-child{border-bottom:none}
+.cost-item .detail{color:var(--dim)}
+
+.total-bar{background:linear-gradient(135deg,rgba(108,92,231,.15),rgba(0,206,201,.15));border:1px solid var(--accent);border-radius:12px;padding:1.5rem;margin-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.total-bar .total-label{font-size:1rem;font-weight:600}
+.total-bar .total-amount{font-size:2rem;font-weight:700;color:var(--accent2)}
+.total-bar .vs{font-size:.85rem;color:var(--dim)}
+.total-bar .vs strong{color:var(--green)}
+
+/* Playbook */
+.playbook-week{margin-bottom:1.5rem}
+.playbook-week h3{font-size:1rem;font-weight:600;margin-bottom:.8rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)}
+.day-row{display:grid;grid-template-columns:90px 1fr;gap:1rem;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.03);font-size:.83rem}
+.day-label{font-weight:600;color:var(--accent);font-size:.78rem;padding-top:.15rem}
+.day-tasks{color:var(--dim)}
+.day-tasks strong{color:var(--text);font-weight:500}
+
+/* Tool Map */
+.tool-map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem}
+.tool-card h4{font-size:.88rem;font-weight:600;margin-bottom:.3rem}
+.tool-card .tool-type{font-size:.68rem;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.7rem}
+.tool-card .workflow-list{list-style:none;padding:0}
+.tool-card .workflow-list li{font-size:.8rem;padding:.3rem 0;color:var(--dim);display:flex;gap:.4rem}
+.tool-card .workflow-list li::before{content:">";color:var(--accent);font-weight:700}
+
+.expand-btn{background:none;border:1px solid var(--border);color:var(--dim);padding:.4rem .8rem;border-radius:6px;cursor:pointer;font-size:.75rem;margin-top:.6rem}
+.expand-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+@media(max-width:768px){
+  .channel-grid,.cost-grid,.tool-map-grid{grid-template-columns:1fr}
+  .hero-stats{flex-direction:column}
+  .tabs{gap:0}
+  .tab{padding:.7rem .9rem;font-size:.78rem}
+  .day-row{grid-template-columns:70px 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>MenuSpy Florida Expansion</h1>
+  <div class="subtitle">$0 Ad Spend — Fully Organic Automation Plan &nbsp;|&nbsp; Powered by Claude + Connected MCPs</div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="label">Original Plan</div><div class="value" style="color:var(--red);text-decoration:line-through">$42,000</div></div>
+    <div class="hero-stat"><div class="label">This Plan (Monthly)</div><div class="value cost">~$295</div></div>
+    <div class="hero-stat"><div class="label">90-Day Savings</div><div class="value savings">$41,115</div></div>
+    <div class="hero-stat"><div class="label">Automation Rate</div><div class="value">~85%</div></div>
+    <div class="hero-stat"><div class="label">Target Market</div><div class="value" style="color:var(--blue)">Florida</div></div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('channels')">Channel Strategy</div>
+  <div class="tab" onclick="showTab('schedule')">Scheduled Tasks</div>
+  <div class="tab" onclick="showTab('toolmap')">Connected Tool Map</div>
+  <div class="tab" onclick="showTab('costs')">API & Tool Costs</div>
+  <div class="tab" onclick="showTab('playbook')">30-Day Playbook</div>
+</div>
+
+<div class="content">
+
+<!-- ========== TAB 1: CHANNEL STRATEGY ========== -->
+<div id="channels" class="panel active">
+  <div class="card" style="margin-bottom:1.5rem">
+    <h3><span class="icon">&#9889;</span> Automation-First Channel Strategy</h3>
+    <p style="font-size:.85rem;color:var(--dim)">Every channel below is designed for $0 ad spend. Claude automates content creation, research, outreach, and posting via browser automation and MCPs. Human review is limited to approvals and relationship calls.</p>
+  </div>
+
+  <div class="channel-grid">
+
+    <!-- LinkedIn -->
+    <div class="channel-card">
+      <div class="channel-header">
+        <h3>&#128188; LinkedIn</h3>
+        <span class="channel-badge badge-auto">85% Automated</span>
+      </div>
+      <div class="channel-body">
+        <p><strong>What Claude Automates:</strong></p>
+        <div style="margin-bottom:.6rem">
+          <span class="auto-tag mcp">Ahrefs MCP</span>
+          <span class="auto-tag browser">Chrome Browser</span>
+          <span class="auto-tag scheduled">Scheduled</span>
+        </div>
+        <ul class="section-list">
+          <li><span class="bullet">&bull;</span>Drafts 4 LinkedIn posts/week using MenuSpy pricing insights for FL restaurants</li>
+          <li><span class="bullet">&bull;</span>Researches FL restaurant owners via Exa web search, enriches via HubSpot</li>
+          <li><span class="bullet">&bull;</span>Generates comment replies on industry posts via Chrome automation</li>
+          <li><span class="bullet">&bull;</span>Creates weekly "FL Restaurant Price Watch" carousel copy</li>
+        </ul>
+        <div style="margin-top:.8rem">
+          <div class="metric-row"><span class="metric-label">Output Volume</span><span class="metric-val">4 posts/week + 15 comments/day</span></div>
+          <div class="metric-row"><span class="metric-label">Manual Work</span><span class="metric-val">Review & approve posts (~15 min/day)</span></div>
+          <div class="metric-row"><span class="metric-label">Primary MCP</span><span class="metric-val">Chrome Browser + Exa Search</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instagram / Reels powered by HeyGen -->
+    <div class="channel-card">
+      <div class="channel-header">
+        <h3>&#128247; Instagram / Reels</h3>
+        <span class="channel-badge badge-auto">90% Automated</span>
+      </div>
+      <div class="channel-body">
+        <p><strong>What Claude Automates (powered by HeyGen Creator):</strong></p>
+        <div style="margin-bottom:.6rem">
+          <span class="auto-tag mcp">HeyGen Creator</span>
+          <span class="auto-tag mcp">Ahrefs MCP</span>
+          <span class="auto-tag browser">Chrome</span>
+          <span class="auto-tag scheduled">Scheduled</span>
+        </div>
+        <ul class="section-list">
+          <li><span class="bullet">&bull;</span>Generates full Reels with your Custom Digital Twin (AI avatar) — no filming required</li>
+          <li><span class="bullet">&bull;</span>Writes Reel scripts grounded in MenuSpy FL pricing insights, then renders via HeyGen</li>
+          <li><span class="bullet">&bull;</span>Voice cloning keeps brand voice consistent across every video</li>
+          <li><span class="bullet">&bull;</span>Video Translation + lip sync: auto-generate Spanish versions for Miami market</li>
+          <li><span class="bullet">&bull;</span>Avatar IV + latest Video Agent for high-quality spokesperson Reels</li>
+          <li><span class="bullet">&bull;</span>Unlimited Photo Avatars for static posts and thumbnail variations</li>
+          <li><span class="bullet">&bull;</span>1080p export, watermark-free, Brand Kit applied automatically</li>
+          <li><span class="bullet">&bull;</span>Schedules via Chrome browser automation to Later/Buffer</li>
+        </ul>
+        <div style="margin-top:.8rem">
+          <div class="metric-row"><span class="metric-label">Output Volume</span><span class="metric-val">5 Reels/week + 3 photo posts/week + 2 Spanish versions/week</span></div>
+          <div class="metric-row"><span class="metric-label">Manual Work</span><span class="metric-val">Review scripts + videos (~30 min/week)</span></div>
+          <div class="metric-row"><span class="metric-label">Primary Tools</span><span class="metric-val">HeyGen Creator + Chrome</span></div>
+          <div class="metric-row"><span class="metric-label">Plan Capacity</span><span class="metric-val">30 min video/mo = ~20 Reels at ~45s each</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Email Outreach -->
+    <div class="channel-card">
+      <div class="channel-header">
+        <h3>&#9993; Email Outreach</h3>
+        <span class="channel-badge badge-auto">90% Automated</span>
+      </div>
+      <div class="channel-body">
+        <p><strong>What Claude Automates:</strong></p>
+        <div style="margin-bottom:.6rem">
+          <span class="auto-tag mcp">Gmail MCP</span>
+          <span class="auto-tag mcp">HubSpot MCP</span>
+          <span class="auto-tag mcp">Exa Search</span>
+          <span class="auto-tag scheduled">Scheduled</span>
+        </div>
+        <ul class="section-list">
+          <li><span class="bullet">&bull;</span>Builds FL restaurant prospect lists via Exa search + HubSpot enrichment</li>
+          <li><span class="bullet">&bull;</span>Drafts hyper-personalized cold emails referencing the restaurant's actual menu/prices</li>
+          <li><span class="bullet">&bull;</span>Creates Gmail drafts via MCP (you hit send), 10-15/day</li>
+          <li><span class="bullet">&bull;</span>Automated follow-up sequences: Day 3, Day 7, Day 14 cadence</li>
+          <li><span class="bullet">&bull;</span>Logs all contacts + interactions to HubSpot CRM</li>
+        </ul>
+        <div style="margin-top:.8rem">
+          <div class="metric-row"><span class="metric-label">Output Volume</span><span class="metric-val">50-75 personalized emails/week</span></div>
+          <div class="metric-row"><span class="metric-label">Manual Work</span><span class="metric-val">Review drafts, hit send (~20 min/day)</span></div>
+          <div class="metric-row"><span class="metric-label">Primary MCP</span><span class="metric-val">Gmail + HubSpot + Exa</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO / Content -->
+    <div class="channel-card">
+      <div class="channel-header">
+        <h3>&#128270; SEO & Content</h3>
+        <span class="channel-badge badge-auto">90% Automated</span>
+      </div>
+      <div class="channel-body">
+        <p><strong>What Claude Automates:</strong></p>
+        <div style="margin-bottom:.6rem">
+          <span class="auto-tag mcp">Ahrefs MCP</span>
+          <span class="auto-tag mcp">Exa Search</span>
+          <span class="auto-tag scheduled">Scheduled</span>
+        </div>
+        <ul class="section-list">
+          <li><span class="bullet">&bull;</span>Daily Ahrefs keyword monitoring: "restaurant pricing Miami", "menu analytics Florida", etc.</li>
+          <li><span class="bullet">&bull;</span>Generates 2 long-form SEO blog posts/week (1,500-2,500 words)</li>
+          <li><span class="bullet">&bull;</span>Creates FL city-specific landing pages: "MenuSpy for Tampa Restaurants"</li>
+          <li><span class="bullet">&bull;</span>Competitor content gap analysis via Ahrefs site explorer weekly</li>
+          <li><span class="bullet">&bull;</span>Internal linking optimization + meta description rewrites</li>
+        </ul>
+        <div style="margin-top:.8rem">
+          <div class="metric-row"><span class="metric-label">Output Volume</span><span class="metric-val">2 blog posts/week + 1 landing page/week</span></div>
+          <div class="metric-row"><span class="metric-label">Manual Work</span><span class="metric-val">Review & publish (~30 min/post)</span></div>
+          <div class="metric-row"><span class="metric-label">Primary MCP</span><span class="metric-val">Ahrefs MCP + Exa</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Partnerships -->
+    <div class="channel-card">
+      <div class="channel-header">
+        <h3>&#129309; Partnerships & Community</h3>
+        <span class="channel-badge badge-hybrid">50% Automated</span>
+      </div>
+      <div class="channel-body">
+        <p><strong>What Claude Automates:</strong></p>
+        <div style="margin-bottom:.6rem">
+          <span class="auto-tag mcp">Gmail MCP</span>
+          <span class="auto-tag mcp">Calendar MCP</span>
+          <span class="auto-tag mcp">Zoom MCP</span>
+          <span class="auto-tag browser">Chrome Browser</span>
+        </div>
+        <ul class="section-list">
+          <li><span class="bullet">&bull;</span>Researches FL restaurant associations, food blogger networks, POS vendors</li>
+          <li><span class="bullet">&bull;</span>Drafts partnership outreach emails (co-marketing, referral, integration)</li>
+          <li><span class="bullet">&bull;</span>Schedules partnership calls via Google Calendar MCP</li>
+          <li><span class="bullet">&bull;</span>Creates Zoom meeting links for demos via Zoom MCP</li>
+          <li><span class="bullet">&bull;</span>Preps call briefs with account research before each meeting</li>
+        </ul>
+        <div style="margin-top:.8rem">
+          <div class="metric-row"><span class="metric-label">Output Volume</span><span class="metric-val">10 partner outreach/week + 3-5 calls/week</span></div>
+          <div class="metric-row"><span class="metric-label">Manual Work</span><span class="metric-val">Attend calls, negotiate terms (~5 hrs/week)</span></div>
+          <div class="metric-row"><span class="metric-label">Primary MCP</span><span class="metric-val">Gmail + Calendar + Zoom</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social Listening -->
+    <div class="channel-card">
+      <div class="channel-header">
+        <h3>&#128225; Social Listening & Inbound</h3>
+        <span class="channel-badge badge-auto">80% Automated</span>
+      </div>
+      <div class="channel-body">
+        <p><strong>What Claude Automates:</strong></p>
+        <div style="margin-bottom:.6rem">
+          <span class="auto-tag mcp">Exa Search</span>
+          <span class="auto-tag mcp">Ahrefs MCP</span>
+          <span class="auto-tag browser">Chrome Browser</span>
+          <span class="auto-tag scheduled">Scheduled</span>
+        </div>
+        <ul class="section-list">
+          <li><span class="bullet">&bull;</span>Monitors Reddit/Twitter/forums for "restaurant pricing", "menu costs Florida" mentions</li>
+          <li><span class="bullet">&bull;</span>Drafts helpful replies that naturally reference MenuSpy (not spammy)</li>
+          <li><span class="bullet">&bull;</span>Tracks competitor brand mentions via Ahrefs Brand Radar</li>
+          <li><span class="bullet">&bull;</span>Weekly report: emerging FL restaurant industry conversations</li>
+        </ul>
+        <div style="margin-top:.8rem">
+          <div class="metric-row"><span class="metric-label">Output Volume</span><span class="metric-val">20 monitored threads/day + 5 replies/day</span></div>
+          <div class="metric-row"><span class="metric-label">Manual Work</span><span class="metric-val">Approve replies before posting (~10 min/day)</span></div>
+          <div class="metric-row"><span class="metric-label">Primary MCP</span><span class="metric-val">Exa + Ahrefs + Chrome</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== TAB 2: SCHEDULED TASKS ========== -->
+<div id="schedule" class="panel">
+  <div class="card">
+    <h3><span class="icon">&#128197;</span> Weekly Automation Schedule</h3>
+    <p style="font-size:.85rem;color:var(--dim);margin-bottom:1rem">All tasks run as Claude scheduled tasks or triggered workflows. Times are ET.</p>
+
+    <table class="sched-table">
+      <thead>
+        <tr><th>Time</th><th>Frequency</th><th>Task</th><th>Tools Used</th><th>Output</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>6:00 AM</td>
+          <td><span class="freq-badge freq-daily">Daily</span></td>
+          <td><strong>FL Keyword Monitor</strong> — Pull Ahrefs rank tracking for 50 FL restaurant keywords, flag movement &gt;3 positions</td>
+          <td><span class="auto-tag mcp">Ahrefs</span></td>
+          <td>Keyword alert report</td>
+        </tr>
+        <tr>
+          <td>7:00 AM</td>
+          <td><span class="freq-badge freq-daily">Daily</span></td>
+          <td><strong>Social Listening Sweep</strong> — Scan Reddit, Twitter, forums for FL restaurant pricing discussions</td>
+          <td><span class="auto-tag mcp">Exa</span><span class="auto-tag browser">Chrome</span></td>
+          <td>Thread list + draft replies</td>
+        </tr>
+        <tr>
+          <td>8:00 AM</td>
+          <td><span class="freq-badge freq-daily">Daily</span></td>
+          <td><strong>Cold Email Batch</strong> — Research 10-15 FL restaurants, draft personalized emails, create Gmail drafts</td>
+          <td><span class="auto-tag mcp">Exa</span><span class="auto-tag mcp">Gmail</span><span class="auto-tag mcp">HubSpot</span></td>
+          <td>10-15 Gmail drafts ready to send</td>
+        </tr>
+        <tr>
+          <td>8:30 AM</td>
+          <td><span class="freq-badge freq-daily">Daily</span></td>
+          <td><strong>Follow-Up Sequence</strong> — Check HubSpot for contacts at Day 3/7/14, draft follow-ups</td>
+          <td><span class="auto-tag mcp">HubSpot</span><span class="auto-tag mcp">Gmail</span></td>
+          <td>Follow-up drafts in Gmail</td>
+        </tr>
+        <tr>
+          <td>9:00 AM</td>
+          <td><span class="freq-badge freq-mwf">Mon/Wed/Fri</span></td>
+          <td><strong>LinkedIn Content</strong> — Draft post using FL pricing insights, competitor data, or industry trend</td>
+          <td><span class="auto-tag mcp">Ahrefs</span><span class="auto-tag browser">Chrome</span></td>
+          <td>1 LinkedIn post draft</td>
+        </tr>
+        <tr>
+          <td>9:30 AM</td>
+          <td><span class="freq-badge freq-mwf">Mon/Wed/Fri</span></td>
+          <td><strong>LinkedIn Engagement</strong> — Find and comment on 5 FL restaurant industry posts</td>
+          <td><span class="auto-tag browser">Chrome</span></td>
+          <td>5 comment drafts for review</td>
+        </tr>
+        <tr>
+          <td>10:00 AM</td>
+          <td><span class="freq-badge freq-mwf">Tue/Thu</span></td>
+          <td><strong>Instagram Reel</strong> — Draft script, render via HeyGen Digital Twin, write caption</td>
+          <td><span class="auto-tag mcp">HeyGen</span><span class="auto-tag browser">Chrome</span></td>
+          <td>1 Reel (1080p) + caption</td>
+        </tr>
+        <tr>
+          <td>11:00 AM</td>
+          <td><span class="freq-badge freq-weekly">Thursday</span></td>
+          <td><strong>Spanish Reel</strong> — Use HeyGen Video Translation + lip sync on top-performing Reel for Miami market</td>
+          <td><span class="auto-tag mcp">HeyGen</span></td>
+          <td>Spanish-language Reel</td>
+        </tr>
+        <tr>
+          <td>10:00 AM</td>
+          <td><span class="freq-badge freq-weekly">Monday</span></td>
+          <td><strong>SEO Blog Post #1</strong> — Research + write 2,000-word FL restaurant pricing article</td>
+          <td><span class="auto-tag mcp">Ahrefs</span><span class="auto-tag mcp">Exa</span></td>
+          <td>Blog draft in markdown</td>
+        </tr>
+        <tr>
+          <td>10:00 AM</td>
+          <td><span class="freq-badge freq-weekly">Thursday</span></td>
+          <td><strong>SEO Blog Post #2</strong> — City-specific content: "Restaurant Pricing in [Tampa/Miami/Orlando]"</td>
+          <td><span class="auto-tag mcp">Ahrefs</span><span class="auto-tag mcp">Exa</span></td>
+          <td>Blog draft in markdown</td>
+        </tr>
+        <tr>
+          <td>11:00 AM</td>
+          <td><span class="freq-badge freq-weekly">Monday</span></td>
+          <td><strong>FL Landing Page Build</strong> — Generate city-specific landing page content + SEO meta</td>
+          <td><span class="auto-tag mcp">Ahrefs</span></td>
+          <td>Landing page HTML/copy</td>
+        </tr>
+        <tr>
+          <td>2:00 PM</td>
+          <td><span class="freq-badge freq-weekly">Monday</span></td>
+          <td><strong>Competitor Content Gap</strong> — Ahrefs site explorer analysis of competitor FL content</td>
+          <td><span class="auto-tag mcp">Ahrefs</span></td>
+          <td>Gap analysis report</td>
+        </tr>
+        <tr>
+          <td>2:00 PM</td>
+          <td><span class="freq-badge freq-weekly">Wednesday</span></td>
+          <td><strong>Partnership Outreach</strong> — Research 10 FL restaurant associations/POS vendors, draft emails</td>
+          <td><span class="auto-tag mcp">Exa</span><span class="auto-tag mcp">Gmail</span></td>
+          <td>10 partnership emails</td>
+        </tr>
+        <tr>
+          <td>3:00 PM</td>
+          <td><span class="freq-badge freq-weekly">Friday</span></td>
+          <td><strong>Weekly Performance Digest</strong> — Pull Ahrefs rankings, HubSpot pipeline, Stripe revenue, compile report</td>
+          <td><span class="auto-tag mcp">Ahrefs</span><span class="auto-tag mcp">HubSpot</span><span class="auto-tag mcp">Stripe</span></td>
+          <td>HTML dashboard report</td>
+        </tr>
+        <tr>
+          <td>4:00 PM</td>
+          <td><span class="freq-badge freq-weekly">Friday</span></td>
+          <td><strong>Reel Batch Render</strong> — Render next week's 3 Reels via HeyGen from pre-drafted scripts</td>
+          <td><span class="auto-tag mcp">HeyGen</span><span class="auto-tag mcp">Ahrefs</span></td>
+          <td>3 rendered Reels ready to post</td>
+        </tr>
+        <tr>
+          <td>On trigger</td>
+          <td><span class="freq-badge freq-trigger">Trigger</span></td>
+          <td><strong>Demo Call Prep</strong> — When Calendar event created, auto-research the restaurant + prep brief</td>
+          <td><span class="auto-tag mcp">Calendar</span><span class="auto-tag mcp">Exa</span><span class="auto-tag mcp">Zoom</span></td>
+          <td>Call prep doc + Zoom link</td>
+        </tr>
+        <tr>
+          <td>On trigger</td>
+          <td><span class="freq-badge freq-trigger">Trigger</span></td>
+          <td><strong>New Signup Welcome</strong> — When Stripe trial starts, draft personalized onboarding email</td>
+          <td><span class="auto-tag mcp">Stripe</span><span class="auto-tag mcp">Gmail</span><span class="auto-tag mcp">HubSpot</span></td>
+          <td>Welcome email draft</td>
+        </tr>
+        <tr>
+          <td>On trigger</td>
+          <td><span class="freq-badge freq-trigger">Trigger</span></td>
+          <td><strong>Inbound Reply Handler</strong> — When Gmail receives reply to outreach, draft contextual response</td>
+          <td><span class="auto-tag mcp">Gmail</span><span class="auto-tag mcp">HubSpot</span></td>
+          <td>Reply draft + CRM update</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ========== TAB 3: TOOL MAP ========== -->
+<div id="toolmap" class="panel">
+  <div class="card" style="margin-bottom:1.5rem">
+    <h3><span class="icon">&#128268;</span> Connected Tool Map</h3>
+    <p style="font-size:.85rem;color:var(--dim)">Each tool below is an MCP connector or browser automation that powers specific workflows. The map shows exactly which tool drives which marketing activity.</p>
+  </div>
+
+  <div class="tool-map-grid">
+    <div class="tool-card">
+      <h4>Gmail MCP</h4>
+      <div class="tool-type">Email Connector</div>
+      <ul class="workflow-list">
+        <li>Create cold outreach drafts (10-15/day)</li>
+        <li>Follow-up sequence drafts (Day 3/7/14)</li>
+        <li>Partnership outreach emails</li>
+        <li>Inbound reply drafting</li>
+        <li>Welcome emails for new trials</li>
+        <li>Search threads for reply context</li>
+      </ul>
+    </div>
+
+    <div class="tool-card">
+      <h4>HubSpot MCP</h4>
+      <div class="tool-type">CRM Connector</div>
+      <ul class="workflow-list">
+        <li>Create/update contacts from outreach</li>
+        <li>Track deal pipeline (FL expansion)</li>
+        <li>Log email interactions automatically</li>
+        <li>Segment FL restaurant prospects</li>
+        <li>Follow-up cadence tracking</li>
+        <li>Weekly pipeline reporting</li>
+      </ul>
+    </div>
+
+    <div class="tool-card">
+      <h4>Ahrefs MCP</h4>
+      <div class="tool-type">SEO & Research Connector</div>
+      <ul class="workflow-list">
+        <li>FL keyword rank tracking (50 keywords)</li>
+        <li>Content gap analysis vs competitors</li>
+        <li>Keyword research for blog topics</li>
+        <li>Backlink monitoring</li>
+        <li>Brand Radar: competitor mention tracking</li>
+        <li>Site audit for technical SEO</li>
+      </ul>
+    </div>
+
+    <div class="tool-card">
+      <h4>HeyGen Creator</h4>
+      <div class="tool-type">AI Video Generation</div>
+      <ul class="workflow-list">
+        <li>Custom Digital Twin Reels (your AI avatar)</li>
+        <li>Avatar IV + Video Agent for spokesperson clips</li>
+        <li>Voice cloning for consistent brand voice</li>
+        <li>Video Translation + lip sync (Spanish for Miami)</li>
+        <li>Unlimited Photo Avatars for static posts</li>
+        <li>700+ stock digital twins for variety</li>
+        <li>1080p export, watermark-free, Brand Kit applied</li>
+        <li>Up to 30 min of video output per month</li>
+      </ul>
+    </div>
+
+    <div class="tool-card">
+      <h4>Google Calendar MCP</h4>
+      <div class="tool-type">Scheduling Connector</div>
+      <ul class="workflow-list">
+        <li>Schedule partnership/demo calls</li>
+        <li>Trigger call prep automations</li>
+        <li>Block content creation time</li>
+        <li>Weekly review meetings</li>
+      </ul>
+    </div>
+
+    <div class="tool-card">
+      <h4>Stripe MCP</h4>
+      <div class="tool-type">Revenue Connector</div>
+      <ul class="workflow-list">
+        <li>Monitor new FL trial signups</li>
+        <li>Track MRR from FL expansion</li>
+        <li>Trigger welcome flows on trial start</li>
+        <li>Weekly revenue reporting</li>
+        <li>Churn detection for FL accounts</li>
+      </ul>
+    </div>
+
+    <div class="tool-card">
+      <h4>Zoom MCP</h4>
+      <div class="tool-type">Meeting Connector</div>
+      <ul class="workflow-list">
+        <li>Create demo meeting links</li>
+        <li>Access meeting recordings/transcripts</li>
+        <li>Post-demo call summaries</li>
+        <li>Partnership call scheduling</li>
+      </ul>
+    </div>
+
+    <div class="tool-card">
+      <h4>Exa Web Search</h4>
+      <div class="tool-type">Research Connector</div>
+      <ul class="workflow-list">
+        <li>FL restaurant prospect research</li>
+        <li>Social listening: Reddit/forums/Twitter</li>
+        <li>Competitor news monitoring</li>
+        <li>Partnership target discovery</li>
+        <li>Industry trend research for content</li>
+      </ul>
+    </div>
+
+    <div class="tool-card">
+      <h4>Chrome Browser Automation</h4>
+      <div class="tool-type">Browser Control</div>
+      <ul class="workflow-list">
+        <li>LinkedIn posting + engagement</li>
+        <li>Social media scheduling (Later/Buffer)</li>
+        <li>Reddit/forum reply posting</li>
+        <li>Competitor website monitoring</li>
+        <li>CMS blog publishing (WordPress/Webflow)</li>
+      </ul>
+    </div>
+
+    <div class="tool-card">
+      <h4>Desktop Commander</h4>
+      <div class="tool-type">Local System Control</div>
+      <ul class="workflow-list">
+        <li>File organization for content assets</li>
+        <li>Local script execution for batch processing</li>
+        <li>Screenshot captures for QA</li>
+        <li>PDF report generation</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TAB 4: COSTS ========== -->
+<div id="costs" class="panel">
+  <div class="card" style="margin-bottom:1.5rem">
+    <h3><span class="icon">&#128176;</span> API & Tool Cost Breakdown</h3>
+    <p style="font-size:.85rem;color:var(--dim)">Realistic monthly estimates based on actual API pricing (as of April 2026), expected automation volume, and required plan tiers. All costs assume Claude Sonnet for most tasks, Haiku for lightweight tasks.</p>
+  </div>
+
+  <div class="cost-grid">
+
+    <div class="cost-card">
+      <h4>Claude API Costs <span>$85-120/mo</span></h4>
+      <div class="cost-item"><span>Content generation (posts, blogs, emails)</span><span class="detail">~2M tokens/mo</span></div>
+      <div class="cost-item"><span>Email drafting (50-75/week)</span><span class="detail">~800K tokens/mo</span></div>
+      <div class="cost-item"><span>Research & analysis tasks</span><span class="detail">~500K tokens/mo</span></div>
+      <div class="cost-item"><span>Browser automation sessions</span><span class="detail">~1M tokens/mo</span></div>
+      <div class="cost-item"><span>Call prep & summaries</span><span class="detail">~300K tokens/mo</span></div>
+      <div class="cost-item" style="border-top:1px solid var(--border);padding-top:.5rem;margin-top:.3rem"><span><strong>Total: ~4.6M tokens/mo</strong></span><span class="detail">Sonnet @ ~$3/M in + $15/M out</span></div>
+      <p style="font-size:.72rem;color:var(--dim);margin-top:.5rem">Breakdown: ~3.5M input tokens ($10.50) + ~1.1M output tokens ($16.50) + Haiku for lightweight tasks (~$5). With Cowork Pro subscription, many of these run within the subscription. Estimate covers API overage or direct API usage.</p>
+    </div>
+
+    <div class="cost-card">
+      <h4>Ahrefs <span>$129/mo</span></h4>
+      <div class="cost-item"><span>Plan needed</span><span class="detail">Standard ($129/mo)</span></div>
+      <div class="cost-item"><span>Keyword tracking</span><span class="detail">750 keywords (50 FL + headroom)</span></div>
+      <div class="cost-item"><span>Site Explorer queries</span><span class="detail">Unlimited on Standard</span></div>
+      <div class="cost-item"><span>Content Explorer</span><span class="detail">Included</span></div>
+      <div class="cost-item"><span>Brand Radar</span><span class="detail">Included</span></div>
+      <div class="cost-item"><span>MCP API access</span><span class="detail">Included via connected MCP</span></div>
+      <p style="font-size:.72rem;color:var(--dim);margin-top:.5rem">Standard plan covers all SEO monitoring, keyword research, competitor analysis, and content gap workflows. Lite ($49) would work initially but caps keyword tracking.</p>
+    </div>
+
+    <div class="cost-card">
+      <h4>HubSpot CRM <span>$0/mo</span></h4>
+      <div class="cost-item"><span>Plan needed</span><span class="detail">Free CRM</span></div>
+      <div class="cost-item"><span>Contact limit</span><span class="detail">1,000,000 contacts (free)</span></div>
+      <div class="cost-item"><span>Deal pipeline</span><span class="detail">1 pipeline (free)</span></div>
+      <div class="cost-item"><span>Email tracking</span><span class="detail">200 notifications/mo (free)</span></div>
+      <div class="cost-item"><span>API access</span><span class="detail">Included (100 calls/10sec)</span></div>
+      <p style="font-size:.72rem;color:var(--dim);margin-top:.5rem">Free CRM handles all contact management, deal tracking, and API access for our volume. Marketing Hub ($20/mo Starter) only needed later for automated sequences — we use Gmail MCP instead.</p>
+    </div>
+
+    <div class="cost-card">
+      <h4>HeyGen Creator <span>$29/mo</span></h4>
+      <div class="cost-item"><span>Plan</span><span class="detail">Creator (already active)</span></div>
+      <div class="cost-item"><span>Video output</span><span class="detail">30 min/mo (~20 Reels at 45s)</span></div>
+      <div class="cost-item"><span>Custom Digital Twin</span><span class="detail">Included</span></div>
+      <div class="cost-item"><span>Voice cloning</span><span class="detail">Included</span></div>
+      <div class="cost-item"><span>Avatar IV + Video Agent</span><span class="detail">Included (Premium)</span></div>
+      <div class="cost-item"><span>Video Translation + lip sync</span><span class="detail">Included (175+ languages)</span></div>
+      <div class="cost-item"><span>Photo Avatars</span><span class="detail">Unlimited</span></div>
+      <div class="cost-item"><span>Brand Kit + 1080p export</span><span class="detail">Included, no watermark</span></div>
+      <p style="font-size:.72rem;color:var(--dim);margin-top:.5rem">Replaces Canva. HeyGen's Creator plan lets us produce 20 full Reels/mo with an AI spokesperson — a massive leap over static graphics. Spanish translation unlocks the Miami Hispanic market with zero extra production cost.</p>
+    </div>
+
+    <div class="cost-card">
+      <h4>Gmail / Google Workspace <span>$0-7/mo</span></h4>
+      <div class="cost-item"><span>Free Gmail</span><span class="detail">500 emails/day sending limit</span></div>
+      <div class="cost-item"><span>Google Workspace</span><span class="detail">$7/mo (2,000/day limit)</span></div>
+      <div class="cost-item"><span>Our volume</span><span class="detail">10-15 cold + 10 follow-ups/day</span></div>
+      <div class="cost-item"><span>Recommendation</span><span class="detail">Free Gmail is sufficient</span></div>
+      <p style="font-size:.72rem;color:var(--dim);margin-top:.5rem">At 25/day volume, free Gmail's 500/day limit is more than adequate. Workspace recommended only for custom domain (menuspy.ai email) at $7/mo.</p>
+    </div>
+
+    <div class="cost-card">
+      <h4>Zoom <span>$0/mo</span></h4>
+      <div class="cost-item"><span>Plan needed</span><span class="detail">Free (40-min meetings)</span></div>
+      <div class="cost-item"><span>Expected volume</span><span class="detail">3-5 demo calls/week</span></div>
+      <div class="cost-item"><span>MCP access</span><span class="detail">Included on free plan</span></div>
+      <p style="font-size:.72rem;color:var(--dim);margin-top:.5rem">Free Zoom handles demo volume. Upgrade to Pro ($13.33/mo) only if 40-min limit becomes an issue with longer partnership calls.</p>
+    </div>
+
+    <div class="cost-card">
+      <h4>Exa Web Search API <span>$0-10/mo</span></h4>
+      <div class="cost-item"><span>Free tier</span><span class="detail">1,000 searches/mo</span></div>
+      <div class="cost-item"><span>Our volume</span><span class="detail">~500-800 searches/mo</span></div>
+      <div class="cost-item"><span>Overage</span><span class="detail">$0.001/search after free tier</span></div>
+      <p style="font-size:.72rem;color:var(--dim);margin-top:.5rem">Free tier likely sufficient. Social listening + prospect research = ~25 searches/day = ~750/mo. Worst case $10/mo on Growth plan.</p>
+    </div>
+
+    <div class="cost-card">
+      <h4>Calendly (Optional) <span>$0/mo</span></h4>
+      <div class="cost-item"><span>Plan</span><span class="detail">Free (1 event type)</span></div>
+      <div class="cost-item"><span>Use case</span><span class="detail">Demo booking page in emails</span></div>
+      <div class="cost-item"><span>Alternative</span><span class="detail">Google Calendar MCP direct</span></div>
+      <p style="font-size:.72rem;color:var(--dim);margin-top:.5rem">Optional. Google Calendar MCP handles scheduling directly. Calendly adds a self-service booking link for cold emails.</p>
+    </div>
+  </div>
+
+  <div class="total-bar">
+    <div>
+      <div class="total-label">Total Monthly Automation Infrastructure</div>
+      <div class="vs">All tools + API costs combined</div>
+    </div>
+    <div style="text-align:right">
+      <div class="total-amount">$243 - $295/mo</div>
+      <div class="vs">90-day total: <strong>$729 - $885</strong> vs original <strong style="color:var(--red)">$42,000</strong></div>
+      <div class="vs" style="margin-top:.3rem">Savings: <strong>~98% cost reduction</strong></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.5rem">
+    <h3>Cost Comparison: Original vs Organic Automation</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1rem">
+      <div>
+        <h4 style="font-size:.85rem;color:var(--red);margin-bottom:.6rem">Original 90-Day Plan: $42,000</h4>
+        <div class="cost-item"><span>Paid ads (Google, Meta, LinkedIn)</span><span class="detail">$25,000</span></div>
+        <div class="cost-item"><span>Content agency / freelancers</span><span class="detail">$8,000</span></div>
+        <div class="cost-item"><span>Design / creative</span><span class="detail">$4,000</span></div>
+        <div class="cost-item"><span>Tools & subscriptions</span><span class="detail">$3,000</span></div>
+        <div class="cost-item"><span>Events / sponsorships</span><span class="detail">$2,000</span></div>
+      </div>
+      <div>
+        <h4 style="font-size:.85rem;color:var(--green);margin-bottom:.6rem">Organic Automation 90-Day: ~$810</h4>
+        <div class="cost-item"><span>Claude API tokens</span><span class="detail">$300</span></div>
+        <div class="cost-item"><span>Ahrefs Standard</span><span class="detail">$387</span></div>
+        <div class="cost-item"><span>HeyGen Creator</span><span class="detail">$87</span></div>
+        <div class="cost-item"><span>HubSpot + Zoom + Gmail</span><span class="detail">$0</span></div>
+        <div class="cost-item"><span>Exa overage (if any)</span><span class="detail">~$30</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TAB 5: 30-DAY PLAYBOOK ========== -->
+<div id="playbook" class="panel">
+  <div class="card" style="margin-bottom:1.5rem">
+    <h3><span class="icon">&#128640;</span> 30-Day Kickoff Playbook</h3>
+    <p style="font-size:.85rem;color:var(--dim)">Day-by-day for Week 1, then week-by-week for the rest of Month 1. Each item shows what gets automated and when it goes live.</p>
+  </div>
+
+  <div class="playbook-week">
+    <h3 style="color:var(--accent)">Week 1 — Foundation & First Automations (Day by Day)</h3>
+
+    <div class="day-row">
+      <div class="day-label">Day 1 (Mon)</div>
+      <div class="day-tasks">
+        <strong>Tool Setup & Connection</strong><br>
+        Connect all MCPs: Gmail, HubSpot, Ahrefs, Calendar, Stripe, Zoom, Exa. Verify each connection works with a test query. Set up HubSpot pipeline with "FL Expansion" deal stage. Create Ahrefs project for menuspy.ai with 50 FL-focused keywords. In HeyGen: set up Custom Digital Twin recording, upload voice sample for voice cloning, configure Brand Kit with MenuSpy colors/logo.
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label">Day 2 (Tue)</div>
+      <div class="day-tasks">
+        <strong>Prospect List Build</strong><br>
+        Run Exa search for top 200 FL restaurants across Miami, Tampa, Orlando, Jacksonville, Fort Lauderdale. Enrich with HubSpot: owner name, email, website, cuisine type, price range. Create first 50 contact records in HubSpot with "FL-Cold" lifecycle stage. Draft first 15 personalized cold emails using MenuSpy pricing data for their specific cuisine/city.
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label">Day 3 (Wed)</div>
+      <div class="day-tasks">
+        <strong>Content Engine Kickoff</strong><br>
+        Write first SEO blog post: "How Florida Restaurants Are Losing Money on Menu Pricing in 2026." Render first Reel via HeyGen using Custom Digital Twin: "FL Restaurant Pricing: What the Data Shows." Draft first LinkedIn post with FL pricing insight. Set up scheduled tasks for daily keyword monitoring (6 AM) and social listening (7 AM).
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label">Day 4 (Thu)</div>
+      <div class="day-tasks">
+        <strong>Email Automation Live</strong><br>
+        Activate daily cold email scheduled task (8 AM): 10-15 drafts/day. Activate follow-up sequence task (8:30 AM). Send first batch of 15 cold emails. Begin LinkedIn engagement: comment on 5 FL restaurant industry posts. Create first FL city landing page: "MenuSpy for Miami Restaurants."
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label">Day 5 (Fri)</div>
+      <div class="day-tasks">
+        <strong>Social + Partnerships</strong><br>
+        Activate LinkedIn content schedule (Mon/Wed/Fri 9 AM). Activate Instagram content schedule (Tue/Thu 10 AM). Research 10 FL restaurant associations + food bloggers. Draft first partnership outreach batch. Run first weekly performance digest. Write second blog post: "5 Menu Pricing Mistakes Tampa Restaurant Owners Make."
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label">Day 6-7 (Sat-Sun)</div>
+      <div class="day-tasks">
+        <strong>Automated Tasks Run Independently</strong><br>
+        Social listening sweep runs at 7 AM (auto). Review any inbound replies from cold emails. Plan Week 2 content calendar. Refine email templates based on Day 4-5 open/reply rates.
+      </div>
+    </div>
+  </div>
+
+  <div class="playbook-week">
+    <h3 style="color:var(--accent)">Week 2 — Scale Volume & First Results</h3>
+    <div class="card">
+      <ul class="section-list">
+        <li><span class="bullet">&bull;</span><strong>Email:</strong> 50+ cold emails sent by end of week. First replies expected. Draft follow-ups for Day 3 contacts. Target: 2-3 demo calls booked.</li>
+        <li><span class="bullet">&bull;</span><strong>SEO:</strong> 4 blog posts live. Second FL city landing page (Tampa). Begin internal linking between posts. Monitor Ahrefs for first keyword movements.</li>
+        <li><span class="bullet">&bull;</span><strong>LinkedIn:</strong> 6 posts live. 30+ industry comments. Start seeing profile views + connection requests from FL restaurant owners.</li>
+        <li><span class="bullet">&bull;</span><strong>Instagram:</strong> 5 posts live. First carousel performing? Double down on that format. Write 3 Reel scripts.</li>
+        <li><span class="bullet">&bull;</span><strong>Partnerships:</strong> Follow up on Week 1 outreach. Book first partnership call. Create Zoom demo link via MCP.</li>
+        <li><span class="bullet">&bull;</span><strong>Social Listening:</strong> 70+ threads monitored. 25+ helpful replies posted. Track which threads drive site visits.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="playbook-week">
+    <h3 style="color:var(--accent)">Week 3 — Optimize & Double Down</h3>
+    <div class="card">
+      <ul class="section-list">
+        <li><span class="bullet">&bull;</span><strong>Email:</strong> 100+ total emails sent. Refine templates based on reply rates. A/B test subject lines. Target: 5-8 total demo calls booked.</li>
+        <li><span class="bullet">&bull;</span><strong>SEO:</strong> 6 blog posts live + 3 city landing pages. First long-tail keywords showing movement in Ahrefs. Run competitor content gap analysis — find topics they rank for that we don't.</li>
+        <li><span class="bullet">&bull;</span><strong>LinkedIn:</strong> Shift to "FL Restaurant Price Watch" recurring series. Share anonymized pricing data as thought leadership. Target: 500+ impressions per post.</li>
+        <li><span class="bullet">&bull;</span><strong>Conversions:</strong> First FL trial signups expected. Stripe MCP triggers welcome email automation. Track activation rate for FL users specifically.</li>
+        <li><span class="bullet">&bull;</span><strong>Partnerships:</strong> First co-marketing draft with FL restaurant association. Guest blog post pitch to FL food media.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="playbook-week">
+    <h3 style="color:var(--accent)">Week 4 — Month 1 Close & Scale Plan</h3>
+    <div class="card">
+      <ul class="section-list">
+        <li><span class="bullet">&bull;</span><strong>Email:</strong> 150+ total emails sent. Follow-up sequence fully running. Target: 10-15 demos booked, 3-5 trial signups from outreach alone.</li>
+        <li><span class="bullet">&bull;</span><strong>SEO:</strong> 8 blog posts + 4 city pages live. Run full Ahrefs site audit for technical SEO issues. Optimize top-performing posts with updated data.</li>
+        <li><span class="bullet">&bull;</span><strong>Content:</strong> Batch-render next month's Reels via HeyGen (use full 30 min/mo allowance). Generate Spanish-translated versions of top 2 performers. Build email newsletter template for monthly FL pricing report.</li>
+        <li><span class="bullet">&bull;</span><strong>Reporting:</strong> Full Month 1 performance report via Friday digest. Key metrics: site traffic from FL, email reply rate, demo-to-trial conversion, FL MRR contribution.</li>
+        <li><span class="bullet">&bull;</span><strong>Month 2 Planning:</strong> Identify top 2 performing channels — shift 60% of effort there. Kill or reduce underperforming channels. Scale email volume if reply rates hold (&gt;5%).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="background:linear-gradient(135deg,rgba(0,184,148,.08),rgba(108,92,231,.08));border-color:var(--green)">
+    <h3 style="color:var(--green)">Month 1 Targets</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-top:.8rem">
+      <div class="metric-row" style="flex-direction:column;border:none;text-align:center;padding:.5rem">
+        <span class="metric-val" style="font-size:1.5rem;color:var(--accent2)">150+</span>
+        <span class="metric-label">Cold Emails Sent</span>
+      </div>
+      <div class="metric-row" style="flex-direction:column;border:none;text-align:center;padding:.5rem">
+        <span class="metric-val" style="font-size:1.5rem;color:var(--accent2)">10-15</span>
+        <span class="metric-label">Demo Calls Booked</span>
+      </div>
+      <div class="metric-row" style="flex-direction:column;border:none;text-align:center;padding:.5rem">
+        <span class="metric-val" style="font-size:1.5rem;color:var(--accent2)">8</span>
+        <span class="metric-label">SEO Blog Posts</span>
+      </div>
+      <div class="metric-row" style="flex-direction:column;border:none;text-align:center;padding:.5rem">
+        <span class="metric-val" style="font-size:1.5rem;color:var(--accent2)">4</span>
+        <span class="metric-label">FL City Pages</span>
+      </div>
+      <div class="metric-row" style="flex-direction:column;border:none;text-align:center;padding:.5rem">
+        <span class="metric-val" style="font-size:1.5rem;color:var(--accent2)">20+</span>
+        <span class="metric-label">Social Posts</span>
+      </div>
+      <div class="metric-row" style="flex-direction:column;border:none;text-align:center;padding:.5rem">
+        <span class="metric-val" style="font-size:1.5rem;color:var(--accent2)">3-5</span>
+        <span class="metric-label">FL Trial Signups</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+function showTab(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
